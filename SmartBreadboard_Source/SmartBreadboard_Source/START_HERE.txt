@@ -1,0 +1,38 @@
+SMART BREADBOARD - SOURCE HANDOVER
+
+This archive contains the current application source, unchanged, plus tests,
+setup/build configuration and existing documentation. Read README.md first,
+then VALIDATION.md for recorded testing and limitations. Historical validation
+is not a claim that tests were rerun when this source archive was created.
+
+Python/PySide6 offline desktop app. Manual breadboard placement is the input;
+a generated read-only schematic is the output. Supports resistors, capacitors,
+inductors and jumper wires. No circuit simulation or ESP32 communication.
+
+Code map:
+ smartbreadboard/model.py - board rules, components, SI values, editing, nets
+ smartbreadboard/schematic.py - topology-to-diagram layout (independent of Qt)
+ smartbreadboard/views.py - breadboard and schematic drawing/mouse interaction
+ smartbreadboard/app.py - main window, controls and model/UI coordination
+ smartbreadboard/__main__.py and run_app.py - launch entry points
+ tests/ - model/topology, RLC, GUI tests and native startup probe
+
+Key invariants to preserve:
+ Only built-in tracks and jumpers merge nets; R/C/L remain between terminal nets.
+ Physical holes are distinct from electrical nets; one lead per hole.
+ Moving/editing preserves references. Invalid/cancelled moves preserve placement.
+ Shorted components remain visible. Crossing lines alone do not create junctions.
+ Complex graphs use labelled nets when a clear wired layout is unavailable.
+
+Fresh Windows setup (Python 3.12 x64 installed), from the extracted folder:
+ py -3.12 -m venv .venv
+ .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+ .\.venv\Scripts\python.exe -m smartbreadboard
+ .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+Rebuild portable Windows app:
+ powershell -ExecutionPolicy Bypass -File .\build.ps1
+
+Virtual environments, dependencies, executable builds, screenshots and caches
+are intentionally excluded. No external image or font assets are required.
+Report_Screenshots.zip is available separately for visual reference.
